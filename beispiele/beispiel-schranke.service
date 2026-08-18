@@ -1,0 +1,15 @@
+[Unit]
+Description=Kennzeichenerkennung / Schrankensteuerung
+After=network-online.target
+Wants=network-online.target
+OnFailure=notify-failure@%n.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/schranke-erkennung.py
+Restart=on-failure
+RestartSec=5
+User=schranke
+
+[Install]
+WantedBy=multi-user.target

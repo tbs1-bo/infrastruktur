@@ -1,0 +1,8 @@
+# Für /etc/monit/conf.d/ - Monit-Checks für dieses Projekt.
+# Zwei Ebenen: läuft der Prozess? UND kommt ein aktueller MQTT-Heartbeat an?
+
+check process beispiel-projekt matching "heartbeat.py"
+    if does not exist for 2 cycles then exec "/usr/local/bin/notify.sh 'Beispiel-Projekt-Dienst läuft nicht mehr'"
+
+check program beispiel-projekt-heartbeat with path "/usr/local/bin/check_mqtt_topic.py --host localhost --topic beispiel-projekt/heartbeat --max-age 90"
+    if status != 0 then exec "/usr/local/bin/notify.sh 'Beispiel-Projekt: kein aktueller MQTT-Heartbeat'"

@@ -1,0 +1,6 @@
+[Unit]
+Description=Sende Alarm, weil %i fehlgeschlagen ist
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/notify.sh "Dienst %i ist fehlgeschlagen auf %H"

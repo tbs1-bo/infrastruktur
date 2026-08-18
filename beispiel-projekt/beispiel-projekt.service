@@ -1,0 +1,15 @@
+[Unit]
+Description=Beispiel-Projekt (Platzhalter-Dienst mit MQTT-Heartbeat)
+After=network-online.target
+Wants=network-online.target
+OnFailure=notify-failure@%n.service
+
+[Service]
+Type=simple
+ExecStart=/opt/beispiel-projekt/heartbeat.py
+Restart=on-failure
+RestartSec=5
+User=beispiel-projekt
+
+[Install]
+WantedBy=multi-user.target
