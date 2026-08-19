@@ -17,6 +17,7 @@ verwendete Bauteile, Fotos vom Aufbau etc.)
 - Raspberry Pi OS (Bookworm oder neuer)
 - `python3-paho-mqtt` (Debian-Paket)
 - `monit` (Debian-Paket)
+- `unattended-upgrades` (Debian-Paket für automatische Sicherheitsupdates)
 - Erreichbarer MQTT-Broker (z. B. der gemeinsame Schul-Broker)
 
 ## Struktur

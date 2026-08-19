@@ -15,7 +15,10 @@ BEISPIELE_DIR="$(dirname "$0")/../beispiele"
 
 echo "==> Pakete installieren"
 sudo apt update
-sudo apt install -y python3-paho-mqtt monit
+sudo apt install -y python3-paho-mqtt monit unattended-upgrades
+
+echo "==> Automatische Sicherheitsupdates aktivieren"
+sudo dpkg-reconfigure -f noninteractive unattended-upgrades
 
 echo "==> Dienst-Benutzer anlegen (falls nicht vorhanden)"
 id -u "${SERVICE_USER}" &>/dev/null || sudo useradd --system --no-create-home "${SERVICE_USER}"

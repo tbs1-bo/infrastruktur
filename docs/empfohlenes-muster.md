@@ -8,6 +8,7 @@ Bewusst **einfaches, einheitliches Muster statt großer Orchestrierung**:
   - Anleitung zum Neuaufsetzen/Reflashen der SD-Karte
 - Deployment über **systemd-Services** statt Docker/Kubernetes (weniger zusätzliches Tooling, das gepflegt werden muss)
 - Reproduzierbare Ersteinrichtung über ein einfaches Ansible-Playbook oder Setup-Skript pro Projekt
+- Automatische Sicherheitsupdates auf Linux-Systemen über `unattended-upgrades` aktivieren; größere Versionsupdates und erforderliche Neustarts geplant prüfen
 - MQTT-Broker projektübergreifend als gemeinsamer "Klebstoff" nutzen: jeder Pi meldet regelmäßig einen Heartbeat/Status, nicht nur für den Schülerraum-Anwendungsfall
 - Leichtgewichtiges Monitoring, z. B. Uptime Kuma, um mitzubekommen, wenn ein Pi/Dienst ausfällt (relevant v. a. bei der Schranke)
 
