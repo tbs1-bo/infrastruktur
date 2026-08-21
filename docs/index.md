@@ -11,5 +11,4 @@ Mehrere kleine Software-/Hardware-Projekte an der Schule (Kennzeichenerkennung/S
 
 ## Beispiel-Dateien
 
-- `beispiele/` – einzelne Bausteine (beispiel-schranke.service)
 - `beispiel-projekt/` – komplettes, durchgespieltes Mini-Beispiel, das alle Bausteine zu einem Projekt zusammenfügt (Git-Repo-Struktur, README, setup.sh, systemd-Service mit MQTT-Heartbeat)
