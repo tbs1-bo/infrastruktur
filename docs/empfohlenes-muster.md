@@ -18,3 +18,29 @@ Bewusst **einfaches, einheitliches Muster statt großer Orchestrierung**:
 - **Einfacher Ansatz** (Git + systemd + README + Skript): mehr Wiederholung zwischen Projekten, dafür ohne Vorwissen nachvollziehbar und reparierbar
 
 Bei einer Person/kleinem Team und Projekten, die auch in 5 Jahren noch verständlich sein müssen, überwiegt meist der einfache Ansatz.
+
+## Self-beschreibendes Info-Topic (Vorschlag)
+
+Ergänzung zum Heartbeat-Muster: Jeder Publisher veröffentlicht zusätzlich ein
+retained `projects/<projekt-topic>/info`, das Metadaten zum Projekt und eine Liste der
+übrigen von ihm genutzten Topics samt Kurzbeschreibung enthält. Damit kann
+ein Subscriber (Mensch oder Monitoring-Skript) allein über MQTT herausfinden,
+was ein Projekt publiziert, ohne dessen Quellcode lesen zu müssen.
+
+Beispiel aus dem `testat`-Projekt (`mqtt_pub_status.sh`, Topic `projects/testat/info`):
+
+```json
+{
+  "name": "Testate",
+  "description": "Digitale Verwaltung von Testatkarten",
+  "maintainer": "Marco Bakera",
+  "url": "https://it.tbs1.de/testat",
+  "repository_url": "https://github.com/tbs1-bo/testat",
+  "topics": [
+    {"name": "projects/testat/last_update", "description": "Zeitstempel der letzten Aktualisierung"},
+    {"name": "projects/testat/system", "description": "System-Infos: CPU-Load, IP, Hostname, Uptime"},
+    {"name": "projects/testat/stats", "description": "Anzahl Nutzer, Karten, Projekte, Meilensteine"},
+    {"name": "projects/testat/milestones", "description": "Meilenstein-Statistik (fertig/offen/letzter Abschluss)"}
+  ]
+}
+```
