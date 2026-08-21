@@ -9,8 +9,7 @@ Bewusst **einfaches, einheitliches Muster statt großer Orchestrierung**:
 - Deployment über **systemd-Services** statt Docker/Kubernetes (weniger zusätzliches Tooling, das gepflegt werden muss)
 - Reproduzierbare Ersteinrichtung über ein einfaches Setup-Skript pro Projekt
 - Automatische Sicherheitsupdates auf Linux-Systemen über `unattended-upgrades` aktivieren; größere Versionsupdates und erforderliche Neustarts geplant prüfen
-- MQTT-Broker projektübergreifend als gemeinsamer "Klebstoff" nutzen: jeder Pi meldet regelmäßig einen Heartbeat/Status, nicht nur für den Schülerraum-Anwendungsfall
-- Leichtgewichtiges Monitoring, z. B. Uptime Kuma, um mitzubekommen, wenn ein Pi/Dienst ausfällt (relevant v. a. bei der Schranke)
+- MQTT-Broker projektübergreifend als gemeinsamer "Klebstoff" nutzen: jeder Pi meldet regelmäßig einen Heartbeat/Status, nicht nur für den Schülerraum-Anwendungsfall – dieser Heartbeat übernimmt zugleich die Rolle des Monitorings, kein separates lokales Monitoring-Tool pro Pi nötig (relevant v. a. bei der Schranke)
 
 ## Abwägung
 
